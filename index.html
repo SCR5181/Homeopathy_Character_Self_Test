@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Homeopathy Character Self-Test v8.7 (EN / தமிழ்)</title>
+    <title>Homeopathy Character Self-Test v8.8 (EN / தமிழ்)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -28,12 +28,21 @@
             <div id="modal-summary-box" class="bg-gradient-to-b from-emerald-50/70 to-slate-50 border border-emerald-200 rounded-2xl p-4"></div>
             <div class="grid grid-cols-2 gap-2 text-left">
                 <input type="text" data-resp="name" oninput="updateResp('name', this.value)" placeholder="Name (optional)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                <input type="text" data-resp="age" oninput="updateResp('age', this.value)" placeholder="Age / Gender" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                <input type="text" data-resp="age" oninput="updateResp('age', this.value)" placeholder="Age / Gender (optional)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+            <div data-pdf-progress-box class="hidden bg-indigo-50/90 border border-indigo-200 rounded-xl p-2.5 text-left space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-bold text-indigo-900 font-tamil">
+                    <span data-pdf-progress-label>Building PDF...</span>
+                    <span data-pdf-progress-pct>0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-indigo-100 rounded-full overflow-hidden">
+                    <div data-pdf-progress-bar class="h-full bg-gradient-to-r from-emerald-500 to-indigo-600 rounded-full transition-all duration-200" style="width:0%"></div>
+                </div>
             </div>
             <div class="space-y-2.5 pt-1">
-                <button onclick="shareUnifiedPDF(this)" id="modal-share-btn" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white text-base sm:text-lg font-extrabold shadow-xl ring-2 ring-emerald-300/60 transition transform active:scale-[0.98]">📲 Share PDF Report (WhatsApp / Mobile)</button>
+                <button onclick="shareUnifiedPDF(this)" id="modal-share-btn" data-pdf-action="share" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white text-base sm:text-lg font-extrabold shadow-xl ring-2 ring-emerald-300/60 transition transform active:scale-[0.98] disabled:opacity-60 disabled:cursor-wait">📲 Share PDF Report (WhatsApp / Mobile)</button>
                 <div class="grid grid-cols-2 gap-2 pt-0.5">
-                    <button onclick="saveUnifiedPDF(this)" id="modal-save-btn" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-semibold transition">💾 Save PDF</button>
+                    <button onclick="saveUnifiedPDF(this)" id="modal-save-btn" data-pdf-action="save" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-semibold transition disabled:opacity-60 disabled:cursor-wait">💾 Save PDF</button>
                     <button onclick="closeShareModal()" id="modal-close-btn" class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-semibold transition">📊 View Full Results</button>
                 </div>
             </div>
@@ -45,9 +54,9 @@
         <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl border-2 border-indigo-400 space-y-4 my-auto max-h-[92vh] overflow-y-auto">
             <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
                 <div>
-                    <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 text-[10px] font-bold uppercase tracking-wider">Admin Mode • v8.7 Engine</span>
+                    <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 text-[10px] font-bold uppercase tracking-wider">Admin Mode • v8.8 Engine</span>
                     <h3 class="text-lg sm:text-xl font-serif font-bold text-slate-900 mt-1">Case JSON Export, PDF Extractor & Replay Testing</h3>
-                    <p class="text-xs text-slate-500">Upload any exported <strong><code>.pdf</code></strong> report (offline JSON extraction), saved <code>.json</code> file, or paste a text log from v8.1–v8.7.</p>
+                    <p class="text-xs text-slate-500">Upload any exported <strong><code>.pdf</code></strong> report (offline JSON extraction), saved <code>.json</code> file, or paste a text log from v8.1–v8.8.</p>
                 </div>
                 <button onclick="closeAdminModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">✕ Close</button>
             </div>
@@ -70,7 +79,7 @@
                         <input type="file" id="admin-single-file" accept=".pdf,.json,.txt" onchange="handleAdminSingleFile(this)" class="hidden">
                     </label>
                 </div>
-                <textarea id="admin-paste-input" rows="4" oninput="previewAdminInput(this.value, 'Pasted Input')" placeholder="Drop/upload a v8.7 or v8.6 PDF above to extract its embedded JSON offline, OR paste .json / SELECTED OPTIONS LOG here..." class="w-full p-3 rounded-xl border border-slate-300 bg-white text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
+                <textarea id="admin-paste-input" rows="4" oninput="previewAdminInput(this.value, 'Pasted Input')" placeholder="Drop/upload a v8.8 / v8.7 / v8.6 PDF above to extract its embedded JSON offline, OR paste .json / SELECTED OPTIONS LOG here..." class="w-full p-3 rounded-xl border border-slate-300 bg-white text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
                 <div id="admin-error-box" class="hidden bg-rose-50 border border-rose-300 text-rose-900 rounded-xl px-3 py-2 text-xs font-semibold"></div>
                 <div id="admin-audit-banner" class="hidden bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-xs"></div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
@@ -97,7 +106,7 @@
     <script>
 
         // ==========================================
-        // UNIFIED 4-KINGDOM V8.7 — MASTER CLINICAL ENGINE
+        // UNIFIED 4-KINGDOM V8.8 — MASTER CLINICAL ENGINE
         // • Step 1 Mind vs. Body Chief-Complaint Fork (7 Body Zones x 2 Targeted Rubrics)
         // • Tiered Stage 1 Kingdom Classifier (4 Deep Anchors @ 6 pts + 6 Clues @ 3 pts = 84/84/84)
         // • 2-Hit Normalization Rule (0.78x–1.35x; zero 1-tap rare-category hijacking)
@@ -343,7 +352,7 @@
         }
 
         // ==========================================
-        // EMBEDDED PDF JSON CODEC & DIRECT PDF EXTRACTOR (v8.7)
+        // EMBEDDED PDF JSON CODEC & DIRECT PDF EXTRACTOR (v8.8)
         // ==========================================
         function encodeCaseToB64(obj) {
             const jsonStr = JSON.stringify(obj);
@@ -374,7 +383,7 @@
             for (let i = 0; i < bytes.length; i += chunk) {
                 latin += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(bytes.length, i + chunk)));
             }
-            // 1. Primary v8.7 embedded marker (pure ASCII Base64 in PDF Info/Subject/Keywords)
+            // 1. Primary v8.8/v8.7 embedded marker (pure ASCII Base64 in PDF Info/Subject/Keywords)
             const m = latin.match(/HCST_CASE_B64:([A-Za-z0-9+/=\s_-]+?):HCST_END/);
             if (m && m[1]) {
                 return decodeCaseFromB64(m[1]);
@@ -384,13 +393,13 @@
             if (mUrl && mUrl[1]) {
                 return decodeCaseFromB64(mUrl[1]);
             }
-            // 3. Fallback: legacy v8.1–v8.7 PDF Keywords containing SELECTED OPTIONS LOG
+            // 3. Fallback: legacy v8.1–v8.8 PDF Keywords containing SELECTED OPTIONS LOG
             const mLeg = latin.match(/=== HOMEOPATHIC [34]-KINGDOM SELECTED OPTIONS LOG[\s\S]{50,4000}/);
             if (mLeg && mLeg[0]) {
                 const cleaned = mLeg[0].replace(/\)\s*\/[A-Z][a-zA-Z]+[\s\S]*$/, '').replace(/\s*\|\|\s*/g, '\n');
                 return parsePlainTextOptionsLog(cleaned);
             }
-            throw new Error("No embedded case JSON found inside this PDF. Make sure it was exported from Homeopathy Character Self-Test v8.7+.");
+            throw new Error("No embedded case JSON found inside this PDF. Make sure it was exported from Homeopathy Character Self-Test v8.8+.");
         }
 
         function downloadArbitraryCaseJson(caseObj, customBtn) {
@@ -419,27 +428,20 @@
             downloadArbitraryCaseJson(adminPendingParsed.caseObj, btn);
         }
 
-        function handleIncomingHashRoute() {
-            const h = window.location.hash || '';
-            if (!h) return;
-            if (h.startsWith('#dl=')) {
-                try {
-                    const b64 = h.slice(4);
-                    const caseObj = decodeCaseFromB64(b64);
-                    downloadArbitraryCaseJson(caseObj);
-                    const jsonPretty = JSON.stringify(caseObj, null, 2);
-                    openAdminModal();
-                    const ta = document.getElementById('admin-paste-input');
-                    if (ta) ta.value = jsonPretty;
-                    previewAdminInput(jsonPretty, 'PDF Version-Box Link');
-                } catch (e) {
-                    openAdminModal();
-                    const errBox = document.getElementById('admin-error-box');
-                    if (errBox) { errBox.textContent = '⚠️ Could not decode case data from PDF link.'; errBox.classList.remove('hidden'); }
-                }
-            } else if (h.toLowerCase().includes('admin')) {
+        let _versionBadgeTaps = [];
+        function handleVersionBadgeTap(e) {
+            if (e) e.stopPropagation();
+            const now = Date.now();
+            _versionBadgeTaps = _versionBadgeTaps.filter(t => now - t < 1600);
+            _versionBadgeTaps.push(now);
+            if (_versionBadgeTaps.length >= 4) {
+                _versionBadgeTaps = [];
                 openAdminModal();
             }
+        }
+        function handleIncomingHashRoute() {
+            // Admin Mode opens exclusively via 4 rapid taps on the version badge (v8.8)
+            return;
         }
 
 
@@ -631,7 +633,17 @@
                 crossAxisTitle: "Cross-Kingdom Reference Mirror (Same Miasm / Stage Axis)",
                 crossAxisSub: "Clinical reference showing parallel Mineral, Plant, Animal, and Nosode/Sarcode remedies sharing your exact pace & coping depth.",
                 restart: "↺ Restart",
-                generating: "⏳ Building PDF..."
+                generating: "⏳ Building PDF...",
+                namePlaceholder: "Name (optional)",
+                agePlaceholder: "Age / Gender (optional)",
+                pdfPrep: "Preparing report layout...",
+                pdfPage: (i, t) => `Building PDF (${i} / ${t})...`,
+                pdfEmbed: "Embedding case data & finalizing...",
+                pdfReady: "PDF Ready!",
+                resumeTitle: "Unfinished session found",
+                resumeSub: (stepTxt) => `You have a saved test (${stepTxt}). Would you like to continue where you left off?`,
+                resumeBtn: "▶ Resume Session",
+                startFreshBtn: "↺ Start Fresh"
             },
             ta: {
                 quizTitle: "ஹோமியோபதி இயல்பு சுய-பரிசோதனை",
@@ -656,7 +668,17 @@
                 crossAxisTitle: "4 உலக ஒப்பீட்டு அட்டவணை (ஒரே மியாசம் / நிலை அச்சு)",
                 crossAxisSub: "உங்கள் அதே மன ஆழம் & வேகத்தில் உள்ள கனிமம், தாவரம், விலங்கு மற்றும் நோசோடு/சார்கோடு மருந்துகளின் ஒப்பீடு:",
                 restart: "↺ மீண்டும்",
-                generating: "⏳ PDF உருவாகிறது..."
+                generating: "⏳ PDF உருவாகிறது...",
+                namePlaceholder: "பெயர் (விருப்பம்)",
+                agePlaceholder: "வயது / பாலினம் (விருப்பம்)",
+                pdfPrep: "அறிக்கை தயாராகிறது...",
+                pdfPage: (i, t) => `PDF உருவாக்கப்படுகிறது (${i} / ${t})...`,
+                pdfEmbed: "தரவு இணைக்கப்பட்டு நிறைவடைகிறது...",
+                pdfReady: "PDF தயார்!",
+                resumeTitle: "முந்தைய பரிசோதனை சேமிப்பில் உள்ளது",
+                resumeSub: (stepTxt) => `சேமிக்கப்பட்ட பரிசோதனை (${stepTxt}) உள்ளது. விட்ட இடத்திலிருந்து தொடரலாமா?`,
+                resumeBtn: "▶ தொடரவும்",
+                startFreshBtn: "↺ புதிதாகத் தொடங்கு"
             }
         };
 
@@ -665,15 +687,98 @@
             const v = uiStr[lk][key];
             return typeof v === 'function' ? v(...args) : v;
         }
-        function setAppLang(lang) { appLang = lang; renderAdaptiveApp(); }
+        const HCST_STORAGE_KEY = 'hcst_autosave_v88';
+        let isBuildingPdf = false;
+        let cachedPdfState = { key: null, blob: null };
+        function invalidatePdfCache() { cachedPdfState = { key: null, blob: null }; }
+        function getPdfCacheKey() {
+            return JSON.stringify({
+                lang: appLang,
+                resp: respondentInfo,
+                ageGroup: flowState.ageGroup,
+                chiefLocus: flowState.chiefLocus,
+                mindAnswers: flowState.mindAnswers,
+                bodyAnswers: flowState.bodyAnswers,
+                triageAnswers: flowState.triageAnswers,
+                stage2Answers: flowState.stage2Answers
+            });
+        }
+        function saveSessionToStorage() {
+            if (adminReplayContext) return;
+            if (!flowState || flowState.phase === 'age') return;
+            try {
+                const payload = {
+                    version: APP_VERSION,
+                    savedAt: Date.now(),
+                    appLang,
+                    respondentInfo,
+                    flowState
+                };
+                localStorage.setItem(HCST_STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {}
+        }
+        function loadSavedSession() {
+            try {
+                const raw = localStorage.getItem(HCST_STORAGE_KEY);
+                if (!raw) return null;
+                const data = JSON.parse(raw);
+                if (!data || !data.flowState || !data.flowState.phase || data.flowState.phase === 'age') return null;
+                return data;
+            } catch (e) { return null; }
+        }
+        function clearSavedSession() {
+            try { localStorage.removeItem(HCST_STORAGE_KEY); } catch (e) {}
+        }
+        function resumeSavedSession() {
+            const data = loadSavedSession();
+            if (!data) return;
+            if (data.appLang) appLang = data.appLang;
+            if (data.respondentInfo) {
+                respondentInfo.name = data.respondentInfo.name || '';
+                respondentInfo.age = data.respondentInfo.age || '';
+                respondentInfo.date = data.respondentInfo.date || new Date().toISOString().slice(0, 10);
+            }
+            flowState = Object.assign(createFreshFlowState(), data.flowState);
+            invalidatePdfCache();
+            renderAdaptiveApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function dismissSavedSession() {
+            clearSavedSession();
+            renderAdaptiveApp();
+        }
+        function setAppLang(lang) {
+            appLang = lang;
+            invalidatePdfCache();
+            saveSessionToStorage();
+            renderAdaptiveApp();
+        }
         function updateResp(field, val) {
             respondentInfo[field] = val;
+            invalidatePdfCache();
             document.querySelectorAll(`[data-resp="${field}"]`).forEach(el => { if (el.value !== val) el.value = val; });
+            // Live-update report header name/age without re-rendering & losing input focus
+            const nameEl = document.getElementById('pdf-header-name-row');
+            if (nameEl && field === 'name') {
+                const cleanN = (val || '').trim();
+                nameEl.innerHTML = cleanN ? `<strong>Name:</strong> ${escHtml(cleanN)}` : '';
+                nameEl.style.display = cleanN ? '' : 'none';
+            }
+            const ageEl = document.getElementById('pdf-header-age-row');
+            if (ageEl && field === 'age') {
+                const cleanA = (val || '').trim();
+                ageEl.innerHTML = cleanA ? `<strong>Age Group:</strong> ${escHtml(cleanA)}` : '';
+                ageEl.style.display = cleanA ? '' : 'none';
+            }
+            saveSessionToStorage();
         }
         function resetAdaptiveTest() {
             flowState = createFreshFlowState();
             adminReplayContext = null;
+            respondentInfo.name = "";
             respondentInfo.age = "";
+            invalidatePdfCache();
+            clearSavedSession();
             closeShareModal();
             renderAdaptiveApp();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2437,7 +2542,7 @@
             const rep = computeFullUnifiedReport();
             const p = flowState.kingdomPct;
             const lines = [];
-            lines.push('=== HOMEOPATHIC 4-KINGDOM SELECTED OPTIONS LOG (v8.7) ===');
+            lines.push('=== HOMEOPATHIC 4-KINGDOM SELECTED OPTIONS LOG (v8.8) ===');
             const metaParts = [];
             if (respondentInfo.name) metaParts.push(`Name: ${clean(respondentInfo.name)}`);
             if (respondentInfo.age) metaParts.push(`Age Group: ${clean(respondentInfo.age)}`);
@@ -2697,7 +2802,7 @@
                     <div class="w-full max-w-4xl lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-white ${barColor} truncate font-tamil">${badgeText}</span>
-                            <button onclick="openAdminModal()" title="Admin: Upload PDF/JSON & Export Case" class="px-2 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-[10px] font-extrabold text-indigo-800 shrink-0 transition">v8.7</button>
+                            <button type="button" onclick="handleVersionBadgeTap(event)" style="touch-action:manipulation;user-select:none;cursor:default;" class="px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200 text-[10px] font-extrabold text-indigo-800 shrink-0">v8.8</button>
                             <span class="text-xs font-bold text-slate-600 whitespace-nowrap hidden sm:inline">${progressLabel}</span>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -2760,6 +2865,7 @@
         function renderAdaptiveApp() {
             const root = document.getElementById('adaptive-app-root');
             if (!root) return;
+            if (flowState && flowState.phase !== 'age') saveSessionToStorage();
 
             // STEP 0: 1-TAP AGE GROUP START SCREEN
             if (flowState.phase === 'age') {
@@ -2769,12 +2875,38 @@
                         <div class="bg-white rounded-3xl border border-amber-200 p-6 shadow-sm text-center space-y-2">
                             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">
                                 <span>🧱🌿🦁 Homeopathy Character Self-Test</span>
-                                <button onclick="openAdminModal()" title="Admin: Upload PDF/JSON & Export Case" class="px-1.5 py-0.5 rounded bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-[10px] font-extrabold">v8.7</button>
+                                <button type="button" onclick="handleVersionBadgeTap(event)" style="touch-action:manipulation;user-select:none;cursor:default;" class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 text-[10px] font-extrabold">v8.8</button>
                             </div>
                             <h2 class="text-xl sm:text-2xl font-serif font-bold text-slate-900 font-tamil pt-1">${appLang === 'ta' ? uiStr.ta.ageTitle : uiStr.en.ageTitle}</h2>
                             ${appLang === 'both' ? `<div class="font-tamil text-base font-bold text-indigo-900">${uiStr.ta.ageTitle}</div>` : ''}
                             <p class="text-xs sm:text-sm text-slate-600 font-tamil">${ut('ageSub')}</p>
+                            <div class="pt-2 max-w-xs mx-auto">
+                                <input type="text" data-resp="name" value="${escHtml(respondentInfo.name || '')}" oninput="updateResp('name', this.value)" placeholder="${ut('namePlaceholder')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-center font-tamil">
+                            </div>
                         </div>
+                        ${(() => {
+                            const saved = loadSavedSession();
+                            if (!saved) return '';
+                            const fs = saved.flowState;
+                            const stepLabel = fs.phase === 'results'
+                                ? (appLang === 'ta' ? 'நிறைவடைந்த அறிக்கை' : 'Completed Report')
+                                : (fs.phase === 'stage2' ? (appLang === 'ta' ? `பகுதி 3 • கேள்வி ${(fs.stage2Idx || 0) + 1}` : `Part 3 • Q${(fs.stage2Idx || 0) + 1}`)
+                                : (fs.phase === 'triage' ? (appLang === 'ta' ? `பகுதி 2 • கேள்வி ${(fs.triageIdx || 0) + 1}` : `Part 2 • Q${(fs.triageIdx || 0) + 1}`)
+                                : (appLang === 'ta' ? 'பகுதி 1' : 'Part 1')));
+                            const nameTag = saved.respondentInfo && saved.respondentInfo.name ? ` • ${escHtml(saved.respondentInfo.name)}` : '';
+                            return `
+                                <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+                                    <div class="text-center sm:text-left">
+                                        <div class="text-xs font-extrabold text-indigo-900 font-tamil">📌 ${ut('resumeTitle')}${nameTag}</div>
+                                        <div class="text-xs text-indigo-700 mt-0.5 font-tamil">${ut('resumeSub', stepLabel)}</div>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <button onclick="resumeSavedSession()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow transition font-tamil">${ut('resumeBtn')}</button>
+                                        <button onclick="dismissSavedSession()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition font-tamil">${ut('startFreshBtn')}</button>
+                                    </div>
+                                </div>
+                            `;
+                        })()}
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-4">
                             ${ageGroups.map(ag => `
                                 <button onclick="selectAgeGroup('${ag.id}')" class="text-left p-5 rounded-2xl bg-white hover:bg-amber-50/70 border-2 border-slate-200 hover:border-amber-500 shadow-sm transition space-y-1.5">
@@ -3038,15 +3170,28 @@
                 <div class="w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-5">
                     <!-- Top Action Bar -->
                     <div class="no-print bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
-                        <button onclick="shareUnifiedPDF(this)" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base font-extrabold shadow-md transition">${ut('sharePdfBig')}</button>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" data-resp="name" value="${escHtml(respondentInfo.name || '')}" oninput="updateResp('name', this.value)" placeholder="${ut('namePlaceholder')}" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400 font-tamil">
+                            <input type="text" data-resp="age" value="${escHtml(respondentInfo.age || '')}" oninput="updateResp('age', this.value)" placeholder="${ut('agePlaceholder')}" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400 font-tamil">
+                        </div>
+                        <div data-pdf-progress-box class="hidden bg-indigo-50/90 border border-indigo-200 rounded-xl p-2.5 text-left space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-indigo-900 font-tamil">
+                                <span data-pdf-progress-label>Building PDF...</span>
+                                <span data-pdf-progress-pct>0%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-indigo-100 rounded-full overflow-hidden">
+                                <div data-pdf-progress-bar class="h-full bg-gradient-to-r from-emerald-500 to-indigo-600 rounded-full transition-all duration-200" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <button onclick="shareUnifiedPDF(this)" data-pdf-action="share" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base font-extrabold shadow-md transition disabled:opacity-60 disabled:cursor-wait">${ut('sharePdfBig')}</button>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex flex-wrap items-center gap-2">
-                                <button onclick="saveUnifiedPDF(this)" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold">${ut('savePdfSmall')}</button>
+                                <button onclick="saveUnifiedPDF(this)" data-pdf-action="save" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold disabled:opacity-60 disabled:cursor-wait">${ut('savePdfSmall')}</button>
                                 <button onclick="shareUnifiedWhatsAppText()" class="px-3 py-2 rounded-lg bg-green-50 hover:bg-green-100 border border-green-300 text-green-900 text-xs font-semibold">${ut('shareWaText')}</button>
                                 <button onclick="window.print()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-semibold">🖨️ Print</button>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <button onclick="openAdminModal()" title="Admin: Download JSON, Upload PDF/JSON & Replay" class="px-2.5 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-900 text-xs font-extrabold">v8.7</button>
+                                <button type="button" onclick="handleVersionBadgeTap(event)" style="touch-action:manipulation;user-select:none;cursor:default;" class="px-2.5 py-2 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-extrabold">v8.8</button>
                                 <button onclick="flowState.phase='stage2';flowState.stage2Idx=flowState.stage2Queue.length-1;renderAdaptiveApp();" class="px-3 py-2 rounded-lg bg-slate-100 border border-slate-300 text-xs font-semibold text-slate-700">← Edit Answers</button>
                             </div>
                         </div>
@@ -3065,13 +3210,12 @@
                                 </div>
                                 <div class="flex items-start gap-2 shrink-0">
                                     <div class="text-xs text-slate-700 text-right space-y-0.5 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
-                                        ${respondentInfo.name ? `<div><strong>Name:</strong> ${escHtml(respondentInfo.name)}</div>` : ''}
-                                        ${respondentInfo.age ? `<div><strong>Age Group:</strong> ${escHtml(respondentInfo.age)}</div>` : ''}
+                                        <div id="pdf-header-name-row" style="${respondentInfo.name ? '' : 'display:none'}">${respondentInfo.name ? `<strong>Name:</strong> ${escHtml(respondentInfo.name)}` : ''}</div>
+                                        <div id="pdf-header-age-row" style="${respondentInfo.age ? '' : 'display:none'}">${respondentInfo.age ? `<strong>Age Group:</strong> ${escHtml(respondentInfo.age)}` : ''}</div>
                                         <div><strong>Date:</strong> ${respondentInfo.date}</div>
                                     </div>
-                                    <button type="button" onclick="downloadCaseJson(this)" title="Download Selected Answers (.json)" class="pdf-version-slot px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-900 text-xs font-extrabold text-center leading-tight">
-                                        <div>v8.7</div>
-                                        <div class="text-[9px] font-semibold text-indigo-700">↓ JSON</div>
+                                    <button type="button" onclick="handleVersionBadgeTap(event)" style="touch-action:manipulation;user-select:none;cursor:default;" class="pdf-version-slot px-2.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-extrabold text-center leading-tight">
+                                        <div>v8.8</div>
                                     </button>
                                 </div>
                             </div>
@@ -3438,19 +3582,73 @@
         // ZERO-SLICE LIGHT-MODE BLOCK-BY-BLOCK A4 PDF BUILDER
         // ==========================================
         function getPdfFilename() {
-            const safeName = (respondentInfo.name || 'Unified_4Kingdom_Report').replace(/[^a-zA-Z0-9_\-]/g, '_');
-            return `Homeopathy_Character_Self_Test_v8.7_${safeName}_${respondentInfo.date}.pdf`;
+            const rawName = (respondentInfo.name || '').trim();
+            const safeName = rawName
+                .replace(/[\/\\:*?"<>|]/g, '')
+                .replace(/[^a-zA-Z0-9_\-\s]/g, '')
+                .trim()
+                .replace(/\s+/g, '_')
+                .slice(0, 40);
+            return safeName
+                ? `Homeopathy_Character_Self_Test_v8.8_${safeName}_${respondentInfo.date}.pdf`
+                : `Homeopathy_Report_v8.8_${respondentInfo.date}.pdf`;
         }
 
-        async function buildZeroSlicePdfBlob() {
-            renderAdaptiveApp();
+        function setPdfButtonsLocked(locked) {
+            document.querySelectorAll('[data-pdf-action]').forEach(el => {
+                el.disabled = !!locked;
+                const act = el.getAttribute('data-pdf-action');
+                if (locked) {
+                    el.textContent = ut('generating');
+                } else {
+                    el.textContent = act === 'share' ? ut('sharePdfBig') : ut('savePdfSmall');
+                }
+            });
+        }
+
+        function setPdfProgressUI(active, pct, label) {
+            const safePct = Math.max(0, Math.min(100, Math.round(pct || 0)));
+            document.querySelectorAll('[data-pdf-progress-box]').forEach(box => {
+                if (active) box.classList.remove('hidden');
+                else box.classList.add('hidden');
+            });
+            if (!active) return;
+            document.querySelectorAll('[data-pdf-progress-bar]').forEach(bar => {
+                bar.style.width = safePct + '%';
+            });
+            document.querySelectorAll('[data-pdf-progress-pct]').forEach(el => {
+                el.textContent = safePct + '%';
+            });
+            if (label) {
+                document.querySelectorAll('[data-pdf-progress-label]').forEach(el => {
+                    el.textContent = label;
+                });
+            }
+        }
+
+        async function buildZeroSlicePdfBlob(onProgress) {
+            const reportProg = (pct, msg) => { if (typeof onProgress === 'function') onProgress(pct, msg); };
+            const yieldFrame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+
+            const curKey = getPdfCacheKey();
+            if (cachedPdfState.key === curKey && cachedPdfState.blob) {
+                reportProg(100, ut('pdfReady'));
+                await yieldFrame();
+                return cachedPdfState.blob;
+            }
+
+            reportProg(8, ut('pdfPrep'));
+            await yieldFrame();
+
+            if (!document.getElementById('unified-pdf-report')) renderAdaptiveApp();
             const src = document.getElementById('unified-pdf-report');
             if (!src || typeof html2canvas === 'undefined' || !window.jspdf) return null;
 
             const stage = document.createElement('div');
             stage.style.cssText = 'position:fixed;left:-9999px;top:0;width:740px;background:#ffffff;padding:8px;box-sizing:border-box;z-index:-1;';
             const clone = src.cloneNode(true);
-            clone.style.cssText = 'width:724px;max-width:724px;box-sizing:border-box;'; clone.querySelectorAll('.lg\\:grid-cols-2').forEach(g => { g.style.display = 'block'; });
+            clone.style.cssText = 'width:724px;max-width:724px;box-sizing:border-box;';
+            clone.querySelectorAll('.lg\\:grid-cols-2').forEach(g => { g.style.display = 'block'; });
             stage.appendChild(clone);
             document.body.appendChild(stage);
 
@@ -3461,30 +3659,17 @@
                 const usableW = pageW - margin * 2;
                 const maxY = pageH - margin;
                 let curY = margin;
-                let verBoxRect = null; // Exact millimeter coordinates of the v8.7 box on Page 1
 
                 const blocks = Array.from(clone.querySelectorAll('.pdf-block'));
+                const totalBlocks = Math.max(1, blocks.length);
                 for (let i = 0; i < blocks.length; i++) {
+                    const startPct = Math.min(86, 12 + Math.round((i / totalBlocks) * 74));
+                    reportProg(startPct, ut('pdfPage', i + 1, totalBlocks));
+                    await yieldFrame();
+
                     const blk = blocks[i];
                     blk.style.width = '724px';
                     blk.style.boxSizing = 'border-box';
-                    // Measure exact position of the v8.7 version box on Block 1 before rasterizing
-                    let relVerBox = null;
-                    if (i === 0) {
-                        const slot = blk.querySelector('.pdf-version-slot');
-                        if (slot) {
-                            const bRect = blk.getBoundingClientRect();
-                            const sRect = slot.getBoundingClientRect();
-                            if (bRect.width > 0 && bRect.height > 0) {
-                                relVerBox = {
-                                    rx: (sRect.left - bRect.left) / bRect.width,
-                                    ry: (sRect.top - bRect.top) / bRect.height,
-                                    rw: sRect.width / bRect.width,
-                                    rh: sRect.height / bRect.height
-                                };
-                            }
-                        }
-                    }
 
                     const canvas = await html2canvas(blk, {
                         scale: 2,
@@ -3508,46 +3693,30 @@
                     }
                     const xPos = margin + (usableW - imgW) / 2;
                     pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', xPos, curY, imgW, imgH);
-
-                    if (i === 0 && relVerBox) {
-                        verBoxRect = {
-                            x: xPos + relVerBox.rx * imgW,
-                            y: curY + relVerBox.ry * imgH,
-                            w: Math.max(12, relVerBox.rw * imgW),
-                            h: Math.max(7, relVerBox.rh * imgH)
-                        };
-                    }
                     curY += imgH + 4;
                 }
 
-                // EMBED FULL LOSSLESS CASE JSON INSIDE PDF METADATA (NO BOTTOM CLIPBOARD BOX!)
+                reportProg(94, ut('pdfEmbed'));
+                await yieldFrame();
+
+                // EMBED FULL LOSSLESS CASE JSON INSIDE PDF METADATA (OFFLINE PDF-TO-ADMIN EXTRACTION)
                 const caseObj = buildCaseExportObject();
                 const b64Case = encodeCaseToB64(caseObj);
                 const payloadTag = `HCST_CASE_B64:${b64Case}:HCST_END`;
                 try {
                     pdf.setProperties({
-                        title: 'Homeopathy Character Self-Test Report v8.7',
+                        title: 'Homeopathy Character Self-Test Report v8.8',
                         subject: payloadTag,
-                        keywords: 'Homeopathy Character Self-Test v8.7 Embedded Case JSON',
-                        creator: 'Homeopathy Character Self-Test v8.7'
+                        keywords: 'Homeopathy Character Self-Test v8.8 Embedded Case JSON',
+                        creator: 'Homeopathy Character Self-Test v8.8'
                     });
                 } catch (e) {}
 
-                // MAKE THE TOP-RIGHT `v8.7` VERSION BOX ON PAGE 1 CLICKABLE TO DOWNLOAD JSON!
-                try {
-                    pdf.setPage(1);
-                    const bx = verBoxRect ? verBoxRect.x : (pageW - margin - 17);
-                    const by = verBoxRect ? verBoxRect.y : (margin + 4);
-                    const bw = verBoxRect ? verBoxRect.w : 15;
-                    const bh = verBoxRect ? verBoxRect.h : 10;
-                    const isWebHosted = /^https?:/i.test(window.location.protocol);
-                    const dlUrl = isWebHosted
-                        ? `${window.location.href.split('#')[0]}#dl=${encodeCaseToUrlHash(caseObj)}`
-                        : `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(caseObj, null, 2))}`;
-                    pdf.link(bx, by, bw, bh, { url: dlUrl });
-                } catch (e) {}
-
-                return pdf.output('blob');
+                const blob = pdf.output('blob');
+                cachedPdfState = { key: curKey, blob };
+                reportProg(100, ut('pdfReady'));
+                await yieldFrame();
+                return blob;
             } finally {
                 document.body.removeChild(stage);
             }
@@ -3582,8 +3751,8 @@
             document.getElementById('modal-share-btn').textContent = ut('sharePdfBig');
             document.getElementById('modal-save-btn').textContent = ut('savePdfSmall');
             document.getElementById('modal-close-btn').textContent = ut('viewFullSmall');
-            document.querySelectorAll('[data-resp="name"]').forEach(el => { el.value = respondentInfo.name; });
-            document.querySelectorAll('[data-resp="age"]').forEach(el => { el.value = respondentInfo.age; });
+            document.querySelectorAll('[data-resp="name"]').forEach(el => { el.value = respondentInfo.name; el.placeholder = ut('namePlaceholder'); });
+            document.querySelectorAll('[data-resp="age"]').forEach(el => { el.value = respondentInfo.age; el.placeholder = ut('agePlaceholder'); });
             modal.classList.remove('hidden');
         }
         function closeShareModal() { document.getElementById('auto-share-modal')?.classList.add('hidden'); }
@@ -3591,7 +3760,7 @@
         function buildUnifiedSummaryText() {
             const rep = computeFullUnifiedReport();
             const p = flowState.kingdomPct;
-            let txt = `🧱🌿🦁🧬 UNIFIED 4-KINGDOM HOMEOPATHY CHARACTER SELF-TEST REPORT (v8.7)\n`;
+            let txt = `🧱🌿🦁🧬 UNIFIED 4-KINGDOM HOMEOPATHY CHARACTER SELF-TEST REPORT (v8.8)\n`;
             if (respondentInfo.name) txt += `Name: ${respondentInfo.name}\n`;
             if (respondentInfo.age) txt += `Age Group: ${respondentInfo.age}\n`;
             txt += `Date: ${respondentInfo.date}\n`;
@@ -3608,32 +3777,47 @@
         }
 
         async function saveUnifiedPDF(btn) {
-            const oldTxt = btn ? btn.textContent : '';
-            if (btn) { btn.disabled = true; btn.textContent = ut('generating'); }
+            if (isBuildingPdf) return;
+            isBuildingPdf = true;
+            setPdfButtonsLocked(true);
+            setPdfProgressUI(true, 5, ut('pdfPrep'));
             try {
-                const blob = await buildZeroSlicePdfBlob();
+                const blob = await buildZeroSlicePdfBlob((pct, msg) => setPdfProgressUI(true, pct, msg));
                 if (!blob) { closeShareModal(); window.print(); return; }
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a'); a.href = url; a.download = getPdfFilename();
                 document.body.appendChild(a); a.click(); document.body.removeChild(a);
                 setTimeout(() => URL.revokeObjectURL(url), 5000);
                 closeShareModal();
-            } catch (e) { closeShareModal(); window.print(); }
-            finally { if (btn) { btn.disabled = false; btn.textContent = oldTxt; } }
+            } catch (e) {
+                closeShareModal();
+                window.print();
+            } finally {
+                isBuildingPdf = false;
+                setPdfButtonsLocked(false);
+                setTimeout(() => { if (!isBuildingPdf) setPdfProgressUI(false); }, 350);
+            }
         }
 
         async function shareUnifiedPDF(btn) {
-            const oldTxt = btn ? btn.textContent : '';
-            if (btn) { btn.disabled = true; btn.textContent = ut('generating'); }
+            if (isBuildingPdf) return;
+            isBuildingPdf = true;
+            setPdfButtonsLocked(true);
+            setPdfProgressUI(true, 5, ut('pdfPrep'));
             try {
-                const blob = await buildZeroSlicePdfBlob();
+                const blob = await buildZeroSlicePdfBlob((pct, msg) => setPdfProgressUI(true, pct, msg));
                 if (!blob) { shareUnifiedWhatsAppText(); return; }
                 const fname = getPdfFilename();
                 const file = new File([blob], fname, { type: 'application/pdf' });
                 const txt = buildUnifiedSummaryText();
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({ title: 'Homeopathic 4-Kingdom Visual Report', text: txt, files: [file] });
-                    closeShareModal();
+                    try {
+                        await navigator.share({ title: 'Homeopathy Character Self-Test Report', text: txt, files: [file] });
+                        closeShareModal();
+                    } catch (shareErr) {
+                        if (shareErr && shareErr.name === 'AbortError') return;
+                        throw shareErr;
+                    }
                 } else {
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a'); a.href = url; a.download = fname;
@@ -3642,19 +3826,33 @@
                     closeShareModal();
                     window.open('https://wa.me/?text=' + encodeURIComponent(txt + '\n\n(PDF downloaded — attach file to share)'), '_blank');
                 }
-            } catch (e) { if (e && e.name !== 'AbortError') saveUnifiedPDF(); }
-            finally { if (btn) { btn.disabled = false; btn.textContent = oldTxt; } }
+            } catch (e) {
+                if (e && e.name === 'AbortError') return;
+                // Fallback direct save without re-entering lock
+                try {
+                    const blob = cachedPdfState.blob;
+                    if (blob) {
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a'); a.href = url; a.download = getPdfFilename();
+                        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                        setTimeout(() => URL.revokeObjectURL(url), 5000);
+                    }
+                } catch (_) {}
+            } finally {
+                isBuildingPdf = false;
+                setPdfButtonsLocked(false);
+                setTimeout(() => { if (!isBuildingPdf) setPdfProgressUI(false); }, 350);
+            }
         }
 
-
-        const APP_VERSION = 'v8.7';
+        const APP_VERSION = 'v8.8';
         let adminReplayContext = null; // { originalSummary, audit, sourceLabel, editMode }
         let adminPendingRaw = null;
         let adminPendingParsed = null;
         let adminBatchResults = [];
 
         // ==========================================
-        // PLANT & ANIMAL CHRONIC TWO-LAYER CLINICAL MAP ENGINE (v8.7)
+        // PLANT & ANIMAL CHRONIC TWO-LAYER CLINICAL MAP ENGINE (v8.8)
         // ==========================================
         const CLASSICAL_MINERAL_COMPLEMENTS = {
             "Ignatia amara":                 { name: "Natrium muriaticum",          note: "Classical chronic grief complement to Ignatia when acute silent grief hardens into walled-off reserve." },
@@ -3975,7 +4173,7 @@
         }
 
         // ==========================================
-        // SMART CROSS-VERSION MATCHER & PLAIN-TEXT LOG PARSER (v8.1–v8.7)
+        // SMART CROSS-VERSION MATCHER & PLAIN-TEXT LOG PARSER (v8.1–v8.8)
         // ==========================================
         function normMatchText(s) {
             if (!s) return '';
@@ -4223,7 +4421,7 @@
             if (/SELECTED OPTIONS LOG|\[STEP 1|\[STEP 2/i.test(trimmed)) {
                 return parsePlainTextOptionsLog(trimmed);
             }
-            throw new Error("Unrecognized format. Please upload a v8.7 / v8.6 .json case file or paste a SELECTED OPTIONS LOG.");
+            throw new Error("Unrecognized format. Please upload a v8.8 / v8.7 / v8.6 .json case file or paste a SELECTED OPTIONS LOG.");
         }
 
         function hydrateCaseIntoState(caseObj) {
@@ -4412,7 +4610,7 @@
         }
 
         // ==========================================
-        // ONE-CLICK ADMIN REPLAY & BATCH REGRESSION MODAL (v8.7)
+        // ONE-CLICK ADMIN REPLAY & BATCH REGRESSION MODAL (v8.8)
         // ==========================================
         function openAdminModal() {
             const modal = document.getElementById('admin-replay-modal');
