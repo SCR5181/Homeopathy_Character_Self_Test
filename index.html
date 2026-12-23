@@ -30,7 +30,7 @@
                 <h3 id="modal-title" class="text-xs font-bold uppercase tracking-wider text-emerald-700 font-tamil">Your Matched Remedy</h3>
                 <p id="modal-sub" class="text-[11px] text-slate-500 mt-0.5 font-tamil"></p>
             </div>
-            <div id="modal-summary-box" class="bg-gradient-to-b from-emerald-50/70 to-slate-50 border border-emerald-200 rounded-2xl p-4"></div>
+            <div id="modal-summary-box" class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4"></div>
             <div class="grid grid-cols-2 gap-2 text-left">
                 <input type="text" data-resp="name" oninput="updateResp('name', this.value)" placeholder="Name (optional)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
                 <input type="text" data-resp="age" oninput="updateResp('age', this.value)" placeholder="Age / Gender (optional)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
@@ -41,12 +41,12 @@
                     <span data-pdf-progress-pct>0%</span>
                 </div>
                 <div class="w-full h-2.5 bg-amber-100/80 rounded-full overflow-hidden">
-                    <div data-pdf-progress-bar class="h-full bg-gradient-to-r from-emerald-500 to-amber-600 rounded-full transition-all duration-200" style="width:0%"></div>
+                    <div data-pdf-progress-bar class="h-full bg-emerald-600 rounded-full transition-all duration-200" style="width:0%"></div>
                 </div>
             </div>
             <div data-pdf-status-note class="hidden bg-sky-50 border border-sky-300 text-sky-950 rounded-xl px-3 py-2 text-[11px] font-semibold text-left"></div>
             <div class="space-y-2.5 pt-1">
-                <button onclick="shareUnifiedPDF(this)" id="modal-share-btn" data-pdf-action="share" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-100 to-green-100 hover:from-emerald-200 hover:to-green-200 border-2 border-emerald-400 text-emerald-950 text-base sm:text-lg font-extrabold shadow-xl ring-2 ring-emerald-300/60 transition transform active:scale-[0.98] disabled:opacity-60 disabled:cursor-wait">📲 Share PDF Report (WhatsApp / Mobile)</button>
+                <button onclick="shareUnifiedPDF(this)" id="modal-share-btn" data-pdf-action="share" class="w-full py-4 px-5 rounded-2xl bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-400 text-emerald-950 text-base sm:text-lg font-extrabold shadow-xl ring-2 ring-emerald-300/60 transition transform active:scale-[0.98] disabled:opacity-60 disabled:cursor-wait">📲 Share PDF Report (WhatsApp / Mobile)</button>
                 <div class="grid grid-cols-2 gap-2 pt-0.5">
                     <button onclick="saveUnifiedPDF(this)" id="modal-save-btn" data-pdf-action="save" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-semibold transition disabled:opacity-60 disabled:cursor-wait">💾 Save PDF</button>
                     <button onclick="closeShareModal()" id="modal-close-btn" class="py-2 px-3 rounded-xl bg-amber-50/80 hover:bg-amber-100/80 border border-amber-300 text-slate-700 text-xs font-semibold transition">📊 View Full Results</button>
@@ -4259,7 +4259,7 @@ function resetOrganSelection(target = 'all') {
                 ? '<span class="pdf-tag bg-emerald-100 text-emerald-950 border border-emerald-400">★ Unified Match (Organ + Constitution Converge)</span>'
                 : '<span class="pdf-tag bg-sky-100 text-sky-950 border border-sky-300">🎯 Targeted Organ Layer (Alongside Core Blueprint)</span>';
             return `
-                <div class="pdf-block bg-gradient-to-br from-sky-50/75 via-white to-white border-2 border-sky-300 rounded-2xl p-5 space-y-3.5 text-xs">
+                <div class="pdf-block bg-sky-50/70 border-2 border-sky-300 rounded-2xl p-5 space-y-3.5 text-xs">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-sky-200/80">
                         <div>
                             <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-900">🩺 Organ + Mind Targeted Layer • ${escHtml(headerOrgTitle)}</div>
@@ -4781,7 +4781,7 @@ function resetOrganSelection(target = 'all') {
             ` : '';
 
             return `
-                <div class="bg-gradient-to-br from-amber-50/75 via-white to-white border border-amber-200/90 rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-2.5">
+                <div class="bg-amber-50/70 border border-amber-200/90 rounded-2xl p-3.5 sm:p-5 shadow-sm space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
                         <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                             ${beatLabel ? `<span class="px-2.5 py-0.5 rounded-full bg-white border border-amber-300/90 text-[10px] font-bold uppercase tracking-wider text-amber-900 font-tamil">${beatLabel}</span>` : ''}
@@ -5158,7 +5158,7 @@ function resetOrganSelection(target = 'all') {
                 root.innerHTML = `
                     ${renderCompactTopBar(ut('quizTitle'), 'Start', 3, 'bg-amber-600')}
                     <div class="w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4">
-                        <div class="bg-gradient-to-b from-amber-50/80 to-white rounded-2xl border border-amber-200 px-4 py-3 shadow-sm text-center space-y-1.5">
+                        <div class="bg-amber-50/70 rounded-2xl border border-amber-200 px-4 py-3 shadow-sm text-center space-y-1.5">
                             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-amber-200 text-[11px] font-bold text-slate-800">
                                 <svg viewBox="0 0 40 40" class="w-4 h-4 rounded shrink-0" aria-hidden="true">${HCST_2D_ICONS.compass_travel}</svg>
                                 <span>Homeopathy Character Self-Test</span>
@@ -5715,7 +5715,7 @@ function resetOrganSelection(target = 'all') {
                                 <span data-pdf-progress-pct>0%</span>
                             </div>
                             <div class="w-full h-2.5 bg-amber-100/80 rounded-full overflow-hidden">
-                                <div data-pdf-progress-bar class="h-full bg-gradient-to-r from-emerald-500 to-amber-600 rounded-full transition-all duration-200" style="width:0%"></div>
+                                <div data-pdf-progress-bar class="h-full bg-emerald-600 rounded-full transition-all duration-200" style="width:0%"></div>
                             </div>
                         </div>
                         <div data-pdf-status-note class="hidden bg-sky-50 border border-sky-300 text-sky-950 rounded-xl px-3 py-2 text-[11px] font-semibold"></div>
